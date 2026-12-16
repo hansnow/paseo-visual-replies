@@ -2,62 +2,59 @@
 
 [English](./README.md) | **简体中文**
 
-**平时零打扰，按需惊艳呈现——为 [Paseo](https://paseo.sh) 打造的经无头 Chrome 视觉自检、自适应亮暗主题的对话流内联图表、架构图与交互式 UI 原型插件。**
+**平时零打扰，按需惊艳呈现——在 [Paseo](https://paseo.sh) 对话流中直接生成自适应主题的交互式图表、架构图与界面原型。**
 
-`paseo-visual-replies` 受 [T3 Code](https://github.com/pingdotgg/t3code) 的 **Visual Replies（可视化回复）** 体验启发，将一套完整的「起草 → 无头浏览器渲染自检 → 对话内联发布」闭环带入 Paseo。在日常写代码、修 Bug、重构或普通问答时，插件做到**完全隐形**：不加侧边栏图标、不加额外面板、不加输入框按钮、不弹权限确认框，也自动隐藏中间工具调用行。只有当可视化真正比纯文字更直观时，Agent 才会在后台调用本地无头 Chrome 检查自己的截图、排版溢出与控制台错误，静默修正瑕疵后，将一张高清且随宿主主题实时切换的内联卡片嵌入回复正上方。
+`paseo-visual-replies` 受 [T3 Code](https://github.com/pingdotgg/t3code) 的 **Visual Replies（可视化回复）** 启发，为 Paseo 带来开箱即用的内联可视化体验。日常写代码、修 Bug 或普通问答时，它做到**完全无感**：不占侧边栏、不加输入框按钮、不弹权限确认框，也不会在聊天里留下一串杂乱的工具调用记录。只有当图形比纯文字更直观时，Agent 才会在后台用无头 Chrome 自动完成渲染与排版自检，将一张随亮暗主题实时切换的可交互卡片呈现在回复正上方。
 
 ---
 
 ## 效果展示（Showcase）
 
-以下 3 个精选中文案例均由插件在 `728px` 标准内联画布下端到端生成，并以 **`@2x` Retina 二倍高清分辨率（物理宽度 `1456px`）** 截图呈现，覆盖日常气候民生、程序员跳槽决策与节假日拼假出行三大高频场景。每个案例均附带实际使用的模型、思考强度与原始中文提示词，方便直接复现。（另外 3 个英文国际化场景示例可参阅 [English README](./README.md#showcase)。）
+直接用自然语言提问，即可在对话流中获得交互式图表、分析看板与界面原型。（更多场景示例可参阅 [English README](./README.md#showcase)。）
 
-### 1. 日常生活与气候对比：北京 12 月前后各 15 天气温过山车与往年对比（深色主题 · `@2x`）
+### 1. 北京 12 月气温走势与往年对比
 
-- **模型（Model）**：`Gemini 4 Carbon`
-- **思考强度（Thinking Effort）**：`High`
-- **提示词（Prompt）**：
-  > 你帮我对比一下最近前后各 15 天，整个一个月的时间，然后北京气温和往年气温的对比。
+**模型**：`Gemini 4 Carbon` · **思考强度**：`High`
+
+> 你帮我对比一下最近前后各 15 天，整个一个月的时间，然后北京气温和往年气温的对比。
 
 <p align="center">
-  <img src="./assets/showcase/cn-beijing-dec-temp-dark@2x.png" width="728" alt="北京 12 月前后 15 天逐日气温走势与往年常年对比 (@2x)" />
+  <img src="./assets/showcase/cn-beijing-dec-temp-dark@2x.png" width="728" alt="北京 12 月前后 15 天逐日气温走势与往年常年对比" />
 </p>
 
 ---
 
-### 2. 程序员职场决策：跳槽 Offer 税后实拿（五险一金/双边公积金）与「真实时薪」沙盘（浅色主题 · `@2x`）
+### 2. 研发 Offer 税后实拿与「真实时薪」计算器
 
-- **模型（Model）**：`Gemini 4 Carbon`
-- **思考强度（Thinking Effort）**：`High`
-- **提示词（Prompt）**：
-  > 手里拿了三个研发 Offer 很纠结：大厂核心组（38k×16 + 每年 12 万股票，普遍早 10 晚 9 点半，单程通勤 50 分钟）、外企研发中心（34k×14 + 5 万股票，早 9 点半晚 6 点不打卡，每周可居家办公 2 天）、AI 独角兽（42k×15 + 15 万期权，早 10 晚 10）。帮我算下扣除五险一金和个税（算上双边 12% 公积金）后的真实到手收入，以及折算工时和通勤后的「真实时薪」交互对比。
+**模型**：`Gemini 4 Carbon` · **思考强度**：`High`
+
+> 手里拿了三个研发 Offer 很纠结：大厂核心组（38k×16 + 每年 12 万股票，普遍早 10 晚 9 点半，单程通勤 50 分钟）、外企研发中心（34k×14 + 5 万股票，早 9 点半晚 6 点不打卡，每周可居家办公 2 天）、AI 独角兽（42k×15 + 15 万期权，早 10 晚 10）。帮我算下扣除五险一金和个税（算上双边 12% 公积金）后的真实到手收入，以及折算工时和通勤后的「真实时薪」交互对比。
 
 <p align="center">
-  <img src="./assets/showcase/cn-dev-offer-hourly-light@2x.png" width="728" alt="互联网研发 Offer 税后实拿与真实时薪交互计算器 (@2x)" />
+  <img src="./assets/showcase/cn-dev-offer-hourly-light@2x.png" width="728" alt="互联网研发 Offer 税后实拿与真实时薪交互计算器" />
 </p>
 
 ---
 
-### 3. 节假日调休出行：小长假「请 2 休 9」错峰拼假与高铁 vs 飞机门到门耗时瀑布图（深色主题 · `@2x`）
+### 3. 小长假「请 2 休 9」拼假与高铁 vs 飞机门到门耗时对比
 
-- **模型（Model）**：`Gemini 4 Carbon`
-- **思考强度（Thinking Effort）**：`High`
-- **提示词（Prompt）**：
-  > 五一打算从北京去华东玩（约 1000 公里），帮我对比下「不请假直冲」和「节前请 2 天年假拼 9 天长假」的日历与错峰票价差异；另外平时总纠结坐 4 个半小时的高铁还是飞 2 小时的飞机，帮我把去车站/机场、提前值机安检、摆渡车都算上，画个门到门真实总耗时和 12306 同站中转保底方案对比。
+**模型**：`Gemini 4 Carbon` · **思考强度**：`High`
+
+> 五一打算从北京去华东玩（约 1000 公里），帮我对比下「不请假直冲」和「节前请 2 天年假拼 9 天长假」的日历与错峰票价差异；另外平时总纠结坐 4 个半小时的高铁还是飞 2 小时的飞机，帮我把去车站/机场、提前值机安检、摆渡车都算上，画个门到门真实总耗时和 12306 同站中转保底方案对比。
 
 <p align="center">
-  <img src="./assets/showcase/cn-holiday-hsr-flight-dark@2x.png" width="728" alt="小长假请 2 休 9 错峰拼假日历与高铁 vs 飞机门到门耗时瀑布图 (@2x)" />
+  <img src="./assets/showcase/cn-holiday-hsr-flight-dark@2x.png" width="728" alt="小长假请 2 休 9 错峰拼假日历与高铁 vs 飞机门到门耗时瀑布图" />
 </p>
 
 ---
 
 ## 核心特性
 
-- **极致克制，平时隐形**：不占用任何侧边栏、顶栏或输入框控件；通过 Paseo `agent.permission.before` 钩子静默放行 `html_preview` 与 `html_render`，并在完成后自动隐藏工具调用状态条，时间线里只留下干净的可视化卡片与精炼结论。
-- **无头 Chrome 视觉与排版自检闭环**：在正式展示给用户前，`html_preview` 会在本地无头 Chrome 中真实渲染页面，自动捕获 JS 报错、失效图片、`100vh` 高度死循环与横向溢出，测量精确像素高度，并将 PNG 截图回传给多模态模型自行审视和静默微调。
-- **原生适配 Paseo 亮/暗主题**：自动将 Paseo 当前主题的背景、卡片、边框、文字与语义色映射为标准 CSS 变量（`--background`、`--card`、`--foreground`、`--chart-1..6` 等），内置 WCAG 3:1 图形对比度自动校准，切换亮暗模式实时响应、无白屏闪烁。
-- **多 Agent Provider 双通道兼容**：对 `codex` 与 `claude` 自动挂载本地多模态 HTTP MCP 服务（原生返回 `image/png` 截图块）；对 `omp`、`antigravity` 等不支持外部 MCP 的 Provider 自动切换为 `defineAgentTool` 原生工具，开箱即用。
-- **多端自适应高度预测量**：在发布阶段预先测量 `360px`、`520px`、`728px`、`960px` 等多断点高度，在 Paseo 桌面端、Web、iOS 与 Android 上均能精准贴合内容，无多余滚动条或裁切。
+- **平时隐形，极致克制**：不增加任何侧边栏、顶栏或输入框开关；普通编码任务下零打扰，渲染过程无需手动点权限确认，完成后自动收起中间工具记录，时间线里只留下干净的卡片与精炼结论。
+- **后台自检，出品可靠**：展示给用户前，先在本地无头 Chrome 中完成真实渲染，自动排查脚本报错、布局裁切与高度异常，由模型在后台静默修正后再行发布。
+- **原生跟随 Paseo 亮/暗主题**：自动同步 Paseo 当前界面的背景、卡片、边框与配色体系，内置 WCAG 3:1 图形对比度校准，切换亮暗模式即时生效、无闪烁。
+- **主流 Agent 全面兼容**：支持 Claude Code 与 Codex 的多模态截图自检闭环，同时原生兼容 Paseo 内的其他 Agent Provider，装上即用。
+- **多端自适应排版**：预先测量桌面与窄屏多断点高度，在 Paseo 桌面端、Web、iOS 与 Android 上均能自然贴合内容，无多余滚动条。
 
 ---
 
@@ -102,7 +99,7 @@ paseo config set plugins.enabled true
 
 ### 第二步：安装 `paseo-visual-replies`
 
-#### 方式 A — 直接从 GitHub 安装（仓库公开后或本地已配置 Git 访问权限时推荐）
+#### 方式 A — 直接从 GitHub 安装（推荐）
 
 ```bash
 paseo plugin install git:hansnow/paseo-visual-replies
@@ -114,7 +111,7 @@ paseo plugin install git:hansnow/paseo-visual-replies
 paseo plugin install https://github.com/hansnow/paseo-visual-replies.git
 ```
 
-#### 方式 B — 克隆到本地后安装（适合私有仓库访问或本地二次开发）
+#### 方式 B — 克隆到本地安装（适合本地开发调试）
 
 ```bash
 git clone https://github.com/hansnow/paseo-visual-replies.git

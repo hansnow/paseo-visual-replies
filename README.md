@@ -2,62 +2,59 @@
 
 **English** | [简体中文](./README.zh-CN.md)
 
-**Invisible until needed. Crafted, headless-Chrome-verified inline charts, diagrams, and interactive UI mockups inside [Paseo](https://paseo.sh) agent conversations.**
+**Invisible until needed. Interactive charts, architecture diagrams, and UI mockups rendered inline inside [Paseo](https://paseo.sh) conversations.**
 
-`paseo-visual-replies` brings an agentic **Visual Replies** workflow—inspired by [T3 Code](https://github.com/pingdotgg/t3code)—directly into Paseo. During ordinary coding tasks, bug fixes, and plain Q&A, it adds **zero UI clutter**: no sidebar items, no extra panels, no composer buttons, no permission prompts, and no noisy tool-call rows. When a visual genuinely communicates better than prose, the agent drafts a self-contained HTML visual, inspects its own rendered screenshot and layout diagnostics in headless Chrome, fixes any flaws silently, and embeds a crisp, theme-adaptive card right above its concise takeaway.
+`paseo-visual-replies` brings **Visual Replies**—inspired by [T3 Code](https://github.com/pingdotgg/t3code)—to Paseo. During everyday coding, debugging, and Q&A, it stays completely out of the way: no extra sidebar icons, panels, composer buttons, permission popups, or cluttered tool rows. When a chart or mockup communicates better than text, the agent builds a self-contained visual, verifies its layout and rendering in headless Chrome behind the scenes, and places a theme-adaptive card right above a concise written takeaway.
 
 ---
 
 ## Showcase
 
-All showcase visuals below were generated end-to-end inside the plugin's `728px` inline canvas and captured at **`@2x` Retina resolution (`1456px` physical width)** using the exact configuration and single-turn prompts listed under each example.
+Ask in plain language—get interactive charts, diagnostics, and UI mockups directly inside your chat.
 
-### 1. Cloud FinOps & Infrastructure Diagnostics (Dark Theme · `@2x`)
+### 1. Cloud FinOps & Spend Anomaly Diagnostics
 
-- **Model**: `Gemini 4 Carbon`
-- **Thinking Effort**: `High`
-- **Prompt**:
-  > Our AWS bill jumped from $14.2k in October to $21.8k in November (+53.5%). Visualize the cost breakdown by service and show the daily spend spike where cross-AZ NAT Gateway egress surged.
+**Model:** `Gemini 4 Carbon` · **Thinking:** `High`
+
+> Our AWS bill jumped from $14.2k in October to $21.8k in November (+53.5%). Visualize the cost breakdown by service and show the daily spend spike where cross-AZ NAT Gateway egress surged.
 
 <p align="center">
-  <img src="./assets/showcase/finops-cost-anomaly-dark@2x.png" width="728" alt="Cloud FinOps AWS Spend Anomaly Breakdown in Dark Mode (@2x)" />
+  <img src="./assets/showcase/finops-cost-anomaly-dark@2x.png" width="728" alt="Cloud FinOps AWS Spend Anomaly Breakdown" />
 </p>
 
 ---
 
-### 2. Interactive Product UI Mockup: Hybrid SaaS Pricing (Light Theme · `@2x`)
+### 2. Interactive SaaS Pricing Mockup
 
-- **Model**: `Gemini 4 Carbon`
-- **Thinking Effort**: `High`
-- **Prompt**:
-  > Mock up a clean, modern three-tier SaaS pricing comparison (Starter, Pro, Enterprise) with a monthly/annual billing toggle and an interactive AI compute credit slider that updates total estimated monthly cost live.
+**Model:** `Gemini 4 Carbon` · **Thinking:** `High`
+
+> Mock up a clean, modern three-tier SaaS pricing comparison (Starter, Pro, Enterprise) with a monthly/annual billing toggle and an interactive AI compute credit slider that updates total estimated monthly cost live.
 
 <p align="center">
-  <img src="./assets/showcase/saas-pricing-mockup-light@2x.png" width="728" alt="Interactive Three-Tier SaaS Pricing UI Mockup in Light Mode (@2x)" />
+  <img src="./assets/showcase/saas-pricing-mockup-light@2x.png" width="728" alt="Interactive Three-Tier SaaS Pricing UI Mockup" />
 </p>
 
 ---
 
-### 3. Everyday Life & Biometrics: 14-Day Wearable Recovery & Sleep Architecture (Dark Theme · `@2x`)
+### 3. 14-Day Wearable Recovery & Sleep Architecture
 
-- **Model**: `Gemini 4 Carbon`
-- **Thinking Effort**: `High`
-- **Prompt**:
-  > Visualize 14 days of wearable recovery data—overnight HRV (ms) against my 62–78ms baseline band, resting heart rate, and sleep stage breakdown (Deep, REM, Core, Awake), highlighting how a red-eye flight on Day 6 and late dinner on Day 11 dipped recovery.
+**Model:** `Gemini 4 Carbon` · **Thinking:** `High`
+
+> Visualize 14 days of wearable recovery data—overnight HRV (ms) against my 62–78ms baseline band, resting heart rate, and sleep stage breakdown (Deep, REM, Core, Awake), highlighting how a red-eye flight on Day 6 and late dinner on Day 11 dipped recovery.
 
 <p align="center">
-  <img src="./assets/showcase/wearable-sleep-hrv-dark@2x.png" width="728" alt="14-Day Wearable HRV and Sleep Stage Architecture in Dark Mode (@2x)" />
+  <img src="./assets/showcase/wearable-sleep-hrv-dark@2x.png" width="728" alt="14-Day Wearable HRV and Sleep Stage Architecture" />
 </p>
 
 ---
 
 ## Why Visual Replies?
 
-- **Zero Chrome, High Restraint**: Adds no sidebar icons, tabs, or composer toggles. `html_preview` and `html_render` are auto-approved via Paseo's `agent.permission.before` hook, and completed intermediate tool rows are hidden from the chat timeline so only the polished visual reply and concise insight remain.
-- **Closed-Loop Visual Self-Check**: Before publishing anything to chat, `html_preview` renders the HTML in local headless Chrome, checks for console/page errors, broken images, `100vh` feedback loops, and horizontal clipping, measures exact content height, and returns a PNG screenshot so multimodal agents can inspect and refine their own layout silently.
-- **Native Paseo Theme Adaptation**: Automatically maps Paseo's live light/dark surface, border, typography, and semantic tokens into CSS custom properties (`--background`, `--card`, `--foreground`, `--chart-1..6`, etc.) with automatic WCAG 3:1 graphic contrast adjustment—switching themes live without flashes or reloads.
-- **Broad Agent Provider Support**: Attaches a local multimodal HTTP MCP bridge (returning native `image/png` blocks) for `codex` and `claude` sessions, while seamlessly providing `defineAgentTool` equivalents for `omp`, `antigravity`, and other Paseo agent providers.
-- **Responsive Multi-Device Sizing**: Pre-measures document heights across mobile and desktop breakpoints (`360px`, `520px`, `728px`, `960px`) so cards open at the right height across Paseo Desktop, Web, iOS, and Android.
+- **Zero Clutter, High Restraint**: No extra buttons, tabs, or toggles to manage. Stays silent on normal code tasks, runs without interrupting you for tool approvals, and hides intermediate tool steps once the visual is ready.
+- **Self-Verified Before You See It**: Every visual is pre-rendered in local headless Chrome to catch console errors, broken assets, layout clipping, or sizing issues—allowing the agent to polish flaws silently before publishing.
+- **Seamless Light & Dark Themes**: Inherits Paseo's active surface, border, typography, and accent palette automatically with built-in WCAG 3:1 contrast tuning, adapting live whenever you switch themes.
+- **Works Across Agent Providers**: Supports multimodal screenshot feedback for Claude Code and Codex via a local MCP bridge, with built-in native tool support for other Paseo providers.
+- **Responsive Across Devices**: Pre-measures layouts across mobile and desktop widths so inline cards fit cleanly on Paseo Desktop, Web, iOS, and Android.
 
 ---
 
@@ -102,7 +99,7 @@ paseo config set plugins.enabled true
 
 ### Step 2: Install `paseo-visual-replies`
 
-#### Option A — Install directly from GitHub (once repository is public or accessible to your Git client)
+#### Option A — Install from GitHub (Recommended)
 
 ```bash
 paseo plugin install git:hansnow/paseo-visual-replies
@@ -114,7 +111,7 @@ Or with a full Git URL:
 paseo plugin install https://github.com/hansnow/paseo-visual-replies.git
 ```
 
-#### Option B — Install from a local clone (great for private repos or local hacking)
+#### Option B — Install from a local clone (for local development)
 
 ```bash
 git clone https://github.com/hansnow/paseo-visual-replies.git
