@@ -3,8 +3,8 @@ import type { PluginTheme } from "@getpaseo/plugin";
 
 export const HTML_PREVIEW_TOOL_NAME = "html_preview";
 export const HTML_RENDER_TOOL_NAME = "html_render";
-export const HTML_TIMELINE_KIND = "inline-html-render";
-export const HTML_PREVIEW_STATUS_KIND = "inline-html-status";
+export const HTML_TIMELINE_KIND = "visual-reply-render";
+export const HTML_PREVIEW_STATUS_KIND = "visual-reply-status";
 
 export const HTML_RENDER_COLUMN_WIDTH = 728;
 export const HTML_RENDER_MIN_HEIGHT = 80;

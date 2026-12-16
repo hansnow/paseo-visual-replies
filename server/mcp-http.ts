@@ -293,7 +293,7 @@ export class LocalMcpHttpServer {
             tools: {},
           },
           serverInfo: {
-            name: "inline_html",
+            name: "visual_replies",
             version: "0.1.0",
           },
         },

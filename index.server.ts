@@ -3,12 +3,12 @@ import { defineAgentTool, type PluginServerContext } from "@getpaseo/plugin/serv
 import { z } from "zod";
 import {
   checkEnvironmentRpc,
-  DEFAULT_HTML_PREVIEW_SETTINGS,
+  DEFAULT_VISUAL_REPLIES_SETTINGS,
   getHtmlRenderRpc,
-  htmlPreviewSettings,
   parseAllowedResourceDomains,
   syncViewerThemeRpc,
-  type HtmlPreviewSettingsValues,
+  visualRepliesSettings,
+  type VisualRepliesSettingsValues,
 } from "./shared/contracts";
 import {
   buildOrchestrationVisualInstructions,
@@ -29,14 +29,14 @@ import { RenderStore } from "./server/render-store";
 const MULTIMODAL_HTTP_MCP_PROVIDERS = new Set(["codex", "claude"]);
 
 const OUR_TOOL_NAME_PATTERN =
-  /^(?:mcp__(?:paseo|inline_html)__|(?:paseo|inline_html)[._/])?(?:html_preview|html_render)$/i;
+  /^(?:mcp__(?:paseo|visual_replies|inline_html)__|(?:paseo|visual_replies|inline_html)[._/])?(?:html_preview|html_render)$/i;
 
 export default function contribute(server: PluginServerContext) {
-  const settingsHandle = server.registerSettings(htmlPreviewSettings);
+  const settingsHandle = server.registerSettings(visualRepliesSettings);
 
-  async function readSettings(): Promise<HtmlPreviewSettingsValues> {
+  async function readSettings(): Promise<VisualRepliesSettingsValues> {
     const current = await settingsHandle.read();
-    return current.status === "ready" ? current.values : DEFAULT_HTML_PREVIEW_SETTINGS;
+    return current.status === "ready" ? current.values : DEFAULT_VISUAL_REPLIES_SETTINGS;
   }
 
   const store = new RenderStore(async () => {
@@ -46,7 +46,7 @@ export default function contribute(server: PluginServerContext) {
 
   const mcpHttp = new LocalMcpHttpServer(store);
   const mcpReadyPromise = mcpHttp.start().catch((err) => {
-    console.error("[html-preview] Local MCP HTTP server failed to start:", err);
+    console.error("[visual-replies] Local MCP HTTP server failed to start:", err);
   });
 
   const htmlPreviewTool = defineAgentTool({
@@ -180,7 +180,7 @@ export default function contribute(server: PluginServerContext) {
           appendSystemPrompt: nextPrompts,
           mcpServers: {
             ...request.mcpServers,
-            inline_html: mcpConfig,
+            visual_replies: mcpConfig,
           },
         };
       }
@@ -201,6 +201,7 @@ export default function contribute(server: PluginServerContext) {
     "agent.permission.before",
     async ({ agent, request }, { paseo }) => {
       const matchesMcp =
+        request.mcp?.server === "visual_replies" ||
         request.mcp?.server === "inline_html" ||
         (request.mcp?.server === "paseo" &&
           (request.mcp.tool === HTML_PREVIEW_TOOL_NAME ||

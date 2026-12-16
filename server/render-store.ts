@@ -213,7 +213,7 @@ export class RenderStore {
   private viewerColors: PluginTheme["colors"] = DEFAULT_DARK_PASEO_COLORS;
 
   constructor(private readonly getCustomChromePath: () => Promise<string>) {
-    this.baseDir = path.join(os.homedir(), ".paseo-html-preview");
+    this.baseDir = path.join(os.homedir(), ".paseo-visual-replies");
     this.rendersDir = path.join(this.baseDir, "renders");
     this.previewsDir = path.join(this.baseDir, "previews");
   }

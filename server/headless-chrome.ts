@@ -206,7 +206,7 @@ async function withHeadlessBrowser<T>(
   }) => Promise<T>,
 ): Promise<T> {
   return browserSemaphore.run(async () => {
-    const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), "paseo-html-preview-"));
+    const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), "paseo-visual-replies-"));
     const proxy = await startPublicProxy();
     let child: ReturnType<typeof spawn> | null = null;
 

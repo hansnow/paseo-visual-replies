@@ -2,7 +2,7 @@ import { defineRpc, defineSettings } from "@getpaseo/plugin";
 import { z } from "zod";
 import { DEFAULT_ALLOWED_CDNS } from "./theme";
 
-export const htmlPreviewSettings = defineSettings({
+export const visualRepliesSettings = defineSettings({
   id: "preferences",
   scope: "host",
   version: 1,
@@ -15,9 +15,9 @@ export const htmlPreviewSettings = defineSettings({
   }),
 });
 
-export type HtmlPreviewSettingsValues = z.output<typeof htmlPreviewSettings.schema>;
+export type VisualRepliesSettingsValues = z.output<typeof visualRepliesSettings.schema>;
 
-export const DEFAULT_HTML_PREVIEW_SETTINGS: HtmlPreviewSettingsValues = {
+export const DEFAULT_VISUAL_REPLIES_SETTINGS: VisualRepliesSettingsValues = {
   enabled: true,
   proactiveCharts: true,
   hideToolCalls: true,
@@ -42,12 +42,12 @@ export const htmlTimelineItemDataSchema = z.object({
 
 export type HtmlTimelineItemData = z.output<typeof htmlTimelineItemDataSchema>;
 
-export const htmlPreviewStatusDataSchema = z.object({
+export const visualReplyStatusDataSchema = z.object({
   stage: z.enum(["preview", "render"]),
   label: z.string(),
 });
 
-export type HtmlPreviewStatusData = z.output<typeof htmlPreviewStatusDataSchema>;
+export type VisualReplyStatusData = z.output<typeof visualReplyStatusDataSchema>;
 
 export const paseoColorsSchema = z.object({
   surface0: z.string(),
@@ -64,7 +64,7 @@ export const paseoColorsSchema = z.object({
 });
 
 export const getHtmlRenderRpc = defineRpc({
-  name: "html_preview.get_render",
+  name: "visual_replies.get_render",
   input: z.object({
     renderId: z.string().min(1),
   }),
@@ -80,7 +80,7 @@ export const getHtmlRenderRpc = defineRpc({
 });
 
 export const syncViewerThemeRpc = defineRpc({
-  name: "html_preview.sync_viewer_theme",
+  name: "visual_replies.sync_viewer_theme",
   input: z.object({
     colors: paseoColorsSchema,
   }),
@@ -91,7 +91,7 @@ export const syncViewerThemeRpc = defineRpc({
 });
 
 export const checkEnvironmentRpc = defineRpc({
-  name: "html_preview.check_environment",
+  name: "visual_replies.check_environment",
   input: z.object({}),
   output: z.object({
     chromeFound: z.boolean(),

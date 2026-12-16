@@ -1,4 +1,4 @@
-# Inline HTML preview
+# Visual replies
 
 Renders self-contained, theme-adaptive HTML charts, diagrams, and interactive UI mockups inline inside Paseo agent conversations without adding sidebar items, workspace tabs, or composer clutter.
 
@@ -12,11 +12,11 @@ The plugin stays silent during ordinary coding tasks. When an agent is asked for
 ## Setup
 
 - Requires Paseo 0.20.3 or later on macOS, Linux, or Windows.
-- Requires a local Google Chrome, Chromium, Microsoft Edge, or Brave executable on the daemon host for headless layout verification and screenshots. A custom executable path can be configured under Settings > Plugins > Inline HTML Preview.
+- Requires a local Google Chrome, Chromium, Microsoft Edge, or Brave executable on the daemon host for headless layout verification and screenshots. A custom executable path can be configured under Settings > Plugins > Visual Replies.
 - Requires no external accounts or API tokens.
 
 ## Capabilities and limits
 
 - Settings control whether the plugin is enabled, whether agents proactively visualize trend and benchmark data, whether intermediate tool call rows are hidden, the headless browser executable path, and extra HTTPS CDN origins.
 - Local image files referenced by absolute paths in rendered HTML are verified by binary magic bytes (up to 10 MiB per image, 25 MiB per page) and inlined locally as data URIs.
-- Rendered HTML runs inside Paseo's isolated `HtmlFrame` sandbox on desktop, web, iOS, and Android with no storage, cookies, or direct navigation, and network access limited to approved HTTPS CDN origins. All rendered files remain stored locally under `~/.paseo-html-preview` on the daemon host.
+- Rendered HTML runs inside Paseo's isolated `HtmlFrame` sandbox on desktop, web, iOS, and Android with no storage, cookies, or direct navigation, and network access limited to approved HTTPS CDN origins. All rendered files remain stored locally under `~/.paseo-visual-replies` on the daemon host.

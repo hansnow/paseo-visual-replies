@@ -19,23 +19,23 @@ import { useEffect, useState } from "react";
 import { Text, View } from "react-native";
 import {
   checkEnvironmentRpc,
-  DEFAULT_HTML_PREVIEW_SETTINGS,
-  htmlPreviewSettings,
+  DEFAULT_VISUAL_REPLIES_SETTINGS,
+  visualRepliesSettings,
 } from "../shared/contracts";
 import { DEFAULT_ALLOWED_CDNS } from "../shared/theme";
 import { setHideCompletedToolCallsFlag } from "./HtmlRenderCard";
 
-export function HtmlPreviewSettingsScreen({ theme, layout }: PluginSurfaceProps) {
+export function VisualRepliesSettingsScreen({ theme, layout }: PluginSurfaceProps) {
   const toast = useToast();
-  const settings = useSettings(htmlPreviewSettings);
+  const settings = useSettings(visualRepliesSettings);
   const checkEnv = useRpc(checkEnvironmentRpc);
 
   const envQuery = useQuery({
-    queryKey: ["inline-html-env-status"],
+    queryKey: ["visual-replies-env-status"],
     queryFn: () => checkEnv({}),
   });
 
-  const values = settings.status === "ready" ? settings.values : DEFAULT_HTML_PREVIEW_SETTINGS;
+  const values = settings.status === "ready" ? settings.values : DEFAULT_VISUAL_REPLIES_SETTINGS;
   const revision = settings.status === "ready" ? settings.revision : "";
 
   const [chromeDraft, setChromeDraft] = useState(values.chromeExecutablePath);
@@ -77,7 +77,7 @@ export function HtmlPreviewSettingsScreen({ theme, layout }: PluginSurfaceProps)
       >
         <SettingsCard>
           <SettingsSwitch
-            label="Enable Inline HTML Preview"
+            label="Enable Visual Replies"
             hint="Injects html_preview and html_render into interactive agent sessions."
             value={values.enabled}
             disabled={settings.status !== "ready" || settings.saving}
@@ -180,7 +180,7 @@ export function HtmlPreviewSettingsScreen({ theme, layout }: PluginSurfaceProps)
                 chromeExecutablePath: chromeDraft.trim(),
                 extraResourceDomains: domainsDraft.trim(),
               }).then(() => {
-                toast.show("Saved Inline HTML Preview settings", { variant: "success" });
+                toast.show("Saved Visual Replies settings", { variant: "success" });
               });
             }}
           />

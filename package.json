@@ -1,20 +1,21 @@
 {
-  "name": "paseo-html-preview",
+  "name": "paseo-visual-replies",
   "version": "0.1.0",
-  "description": "Zero-chrome, headless-Chrome-verified, theme-adaptive inline HTML charts, diagrams, and UI mockups for Paseo.",
+  "description": "Visual Replies for Paseo: zero-chrome, headless-Chrome-verified, theme-adaptive inline HTML charts, diagrams, and UI mockups.",
   "license": "MIT",
   "author": "hansnow <hansnow2012@gmail.com>",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/hansnow/paseo-html-preview.git"
+    "url": "git+https://github.com/hansnow/paseo-visual-replies.git"
   },
-  "homepage": "https://github.com/hansnow/paseo-html-preview#readme",
+  "homepage": "https://github.com/hansnow/paseo-visual-replies#readme",
   "bugs": {
-    "url": "https://github.com/hansnow/paseo-html-preview/issues"
+    "url": "https://github.com/hansnow/paseo-visual-replies/issues"
   },
   "keywords": [
     "paseo",
     "paseo-plugin",
+    "visual-replies",
     "html-preview",
     "inline-visuals",
     "charts",

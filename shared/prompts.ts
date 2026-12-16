@@ -34,7 +34,7 @@ export function buildOrchestrationVisualInstructions(proactiveCharts: boolean): 
     ? "Show an inline visual ONLY when the user asks for a chart/diagram/mockup/dashboard OR when your answer presents multi-point trends, regressions, benchmarks, or multi-item comparisons where a chart communicates clearly better than prose."
     : "Show an inline visual ONLY when the user explicitly asks for a chart, diagram, UI mockup, dashboard, or visual preview.";
 
-  return `### Inline visuals (HTML Preview)
+  return `### Visual Replies (Inline HTML)
 
 - Ordinary coding tasks, bug fixes, refactors (even of chart/UI files), code explanations, and plain Q&A need NO HTML visual tools. Stay completely invisible unless a visual genuinely adds value.
 - ${triggerRule}

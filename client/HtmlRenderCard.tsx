@@ -14,8 +14,8 @@ import { Image, Linking, Pressable, Text, View } from "react-native";
 import {
   getHtmlRenderRpc,
   syncViewerThemeRpc,
-  type HtmlPreviewStatusData,
   type HtmlTimelineItemData,
+  type VisualReplyStatusData,
 } from "../shared/contracts";
 import {
   buildHtmlRenderTheme,
@@ -61,10 +61,10 @@ export function setHideCompletedToolCallsFlag(next: boolean): void {
 
 let lastSyncedThemeKey = "";
 
-export function HtmlPreviewStatusRow({
+export function VisualReplyStatusRow({
   item,
   theme,
-}: PluginTimelineItemProps<HtmlPreviewStatusData>) {
+}: PluginTimelineItemProps<VisualReplyStatusData>) {
   return (
     <View
       style={{
@@ -172,7 +172,7 @@ export function HtmlRenderCard({
   }, [theme.colors, syncViewerTheme]);
 
   const renderQuery = useQuery({
-    queryKey: ["inline-html-render", renderId],
+    queryKey: ["visual-reply-render", renderId],
     queryFn: async () => {
       const result = await fetchRender({ renderId });
       setHideCompletedToolCallsFlag(result.hideToolCalls);

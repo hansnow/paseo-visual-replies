@@ -1,13 +1,13 @@
 import type { PluginClientContext } from "@getpaseo/plugin/client";
 import {
-  HtmlPreviewStatusRow,
   HtmlRenderCard,
   shouldHideCompletedToolCalls,
+  VisualReplyStatusRow,
 } from "./client/HtmlRenderCard";
-import { HtmlPreviewSettingsScreen } from "./client/SettingsScreen";
+import { VisualRepliesSettingsScreen } from "./client/SettingsScreen";
 import {
-  htmlPreviewStatusDataSchema,
   htmlTimelineItemDataSchema,
+  visualReplyStatusDataSchema,
 } from "./shared/contracts";
 import {
   HTML_PREVIEW_STATUS_KIND,
@@ -17,15 +17,17 @@ import {
 } from "./shared/theme";
 
 const TOOL_MATCH_REGEX =
-  /^(?:mcp__(?:paseo|inline_html)__|(?:paseo|inline_html)[._/])?(html_preview|html_render)$/i;
+  /^(?:mcp__(?:paseo|visual_replies|inline_html)__|(?:paseo|visual_replies|inline_html)[._/])?(html_preview|html_render)$/i;
 
-function matchInlineHtmlTool(item: {
+function matchVisualReplyTool(item: {
   name: string;
   mcp?: { server: string; tool: string };
 }): "html_preview" | "html_render" | null {
   if (item.mcp) {
     if (
-      (item.mcp.server === "inline_html" || item.mcp.server === "paseo") &&
+      (item.mcp.server === "visual_replies" ||
+        item.mcp.server === "inline_html" ||
+        item.mcp.server === "paseo") &&
       (item.mcp.tool === HTML_PREVIEW_TOOL_NAME || item.mcp.tool === HTML_RENDER_TOOL_NAME)
     ) {
       return item.mcp.tool;
@@ -44,10 +46,10 @@ export default function contribute(client: PluginClientContext) {
 
   cleanups.push(
     client.addTimelineTransformer({
-      id: "inline-html-tool-stealth",
+      id: "visual-replies-tool-stealth",
       query: { itemType: "tool_call" },
       transform({ item, phase }) {
-        const matched = matchInlineHtmlTool(item);
+        const matched = matchVisualReplyTool(item);
         if (!matched) return undefined;
 
         if (phase === "complete") {
@@ -66,7 +68,7 @@ export default function contribute(client: PluginClientContext) {
                 label:
                   matched === HTML_PREVIEW_TOOL_NAME
                     ? "Checking visual layout…"
-                    : "Rendering inline visual…",
+                    : "Rendering visual reply…",
               },
             },
           ],
@@ -79,8 +81,8 @@ export default function contribute(client: PluginClientContext) {
     client.addTimelineRenderer({
       kind: HTML_PREVIEW_STATUS_KIND,
       version: 1,
-      schema: htmlPreviewStatusDataSchema,
-      Component: HtmlPreviewStatusRow,
+      schema: visualReplyStatusDataSchema,
+      Component: VisualReplyStatusRow,
     }),
   );
 
@@ -96,9 +98,9 @@ export default function contribute(client: PluginClientContext) {
   cleanups.push(
     client.addSettingsScreen({
       id: "preferences",
-      title: "Inline HTML Preview",
+      title: "Visual Replies",
       icon: "Sparkles",
-      Component: HtmlPreviewSettingsScreen,
+      Component: VisualRepliesSettingsScreen,
     }),
   );
 
