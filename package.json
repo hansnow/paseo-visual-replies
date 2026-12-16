@@ -1,0 +1,52 @@
+{
+  "name": "paseo-html-preview",
+  "version": "0.1.0",
+  "description": "Zero-chrome, headless-Chrome-verified, theme-adaptive inline HTML charts, diagrams, and UI mockups for Paseo.",
+  "license": "MIT",
+  "author": "hansnow <hansnow2012@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hansnow/paseo-html-preview.git"
+  },
+  "homepage": "https://github.com/hansnow/paseo-html-preview#readme",
+  "bugs": {
+    "url": "https://github.com/hansnow/paseo-html-preview/issues"
+  },
+  "keywords": [
+    "paseo",
+    "paseo-plugin",
+    "html-preview",
+    "inline-visuals",
+    "charts",
+    "diagrams",
+    "mcp"
+  ],
+  "files": [
+    "paseo-plugin.json",
+    "LICENSE",
+    "OVERVIEW.md",
+    "OVERVIEW.*.md",
+    "README.md",
+    "README.*.md",
+    "index.client.ts",
+    "index.client.tsx",
+    "index.server.ts",
+    "index.server.tsx",
+    "client/",
+    "server/",
+    "shared/",
+    "assets/"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@getpaseo/plugin": "0.20.3",
+    "@tanstack/react-query": "^5.90.11",
+    "@types/react": "~19.2.0",
+    "react": "19.1.0",
+    "react-native": "0.81.5",
+    "typescript": "^5.9.3",
+    "zod": "^4.4.3"
+  }
+}
