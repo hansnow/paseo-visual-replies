@@ -18,5 +18,6 @@ The plugin stays silent during ordinary coding tasks. When an agent is asked for
 ## Capabilities and limits
 
 - Settings control whether the plugin is enabled, whether agents proactively visualize trend and benchmark data, whether intermediate tool call rows are hidden, the headless browser executable path, and extra HTTPS CDN origins.
+- Preview PNG screenshots and layout diagnostic metadata returned by `html_preview` are included in the tool output sent to the active agent provider during visual self-checks, while rendered HTML documents and cached previews remain stored locally under `~/.paseo-visual-replies` on the daemon host and are not sent to any third-party plugin service.
 - Local image files referenced by absolute paths in rendered HTML are verified by binary magic bytes (up to 10 MiB per image, 25 MiB per page) and inlined locally as data URIs.
-- Rendered HTML runs inside Paseo's isolated `HtmlFrame` sandbox on desktop, web, iOS, and Android with no storage, cookies, or direct navigation, and network access limited to approved HTTPS CDN origins. All rendered files remain stored locally under `~/.paseo-visual-replies` on the daemon host.
+- Rendered HTML runs inside Paseo's isolated `HtmlFrame` sandbox on desktop, web, iOS, and Android with no storage, cookies, or direct navigation, and network access limited to approved HTTPS CDN origins.

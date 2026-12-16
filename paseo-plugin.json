@@ -2,11 +2,16 @@
   "id": "visual-replies",
   "name": "Visual Replies",
   "description": "Invisible until needed: headless-Chrome-verified, theme-adaptive inline HTML charts, diagrams, and UI mockups inside Paseo chats.",
-  "media": [],
+  "media": [
+    "assets/media/paseo-ui-en.png"
+  ],
   "translations": {
     "zh-CN": {
       "name": "可视化回复",
-      "description": "平时零打扰、按需惊艳呈现：内置无头 Chrome 视觉与排版自检闭环、自适应宿主主题的对话流可视化回复。"
+      "description": "平时零打扰、按需惊艳呈现：内置无头 Chrome 视觉与排版自检闭环、自适应宿主主题的对话流可视化回复。",
+      "media": [
+        "assets/media/paseo-ui-zh-CN.png"
+      ]
     }
   },
   "requirements": {
