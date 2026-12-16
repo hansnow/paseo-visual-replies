@@ -10,43 +10,43 @@
 
 ## 效果展示（Showcase）
 
-以下 3 个精选案例均由插件在 `728px` 标准内联画布下端到端生成，并以 **`@2x` Retina 二倍高清分辨率（物理宽度 `1456px`）** 截图呈现。每个案例均附带实际使用的模型、思考强度与原始英文提示词，方便直接复现。
+以下 3 个精选中文案例均由插件在 `728px` 标准内联画布下端到端生成，并以 **`@2x` Retina 二倍高清分辨率（物理宽度 `1456px`）** 截图呈现，覆盖日常气候民生、程序员跳槽决策与节假日拼假出行三大高频场景。每个案例均附带实际使用的模型、思考强度与原始中文提示词，方便直接复现。（另外 3 个英文国际化场景示例可参阅 [English README](./README.md#showcase)。）
 
-### 1. 云成本 FinOps 异常暴涨归因诊断（深色主题 · `@2x`）
+### 1. 日常生活与气候对比：北京 12 月前后各 15 天气温过山车与往年对比（深色主题 · `@2x`）
 
 - **模型（Model）**：`Gemini 4 Carbon`
 - **思考强度（Thinking Effort）**：`High`
 - **提示词（Prompt）**：
-  > Our AWS bill jumped from $14.2k in October to $21.8k in November (+53.5%). Visualize the cost breakdown by service and show the daily spend spike where cross-AZ NAT Gateway egress surged.
+  > 你帮我对比一下最近前后各 15 天，整个一个月的时间，然后北京气温和往年气温的对比。
 
 <p align="center">
-  <img src="./assets/showcase/finops-cost-anomaly-dark@2x.png" width="728" alt="Cloud FinOps AWS Spend Anomaly Breakdown in Dark Mode (@2x)" />
+  <img src="./assets/showcase/cn-beijing-dec-temp-dark@2x.png" width="728" alt="北京 12 月前后 15 天逐日气温走势与往年常年对比 (@2x)" />
 </p>
 
 ---
 
-### 2. 交互式产品 UI 原型：SaaS 混合计费定价计算器（浅色主题 · `@2x`）
+### 2. 程序员职场决策：跳槽 Offer 税后实拿（五险一金/双边公积金）与「真实时薪」沙盘（浅色主题 · `@2x`）
 
 - **模型（Model）**：`Gemini 4 Carbon`
 - **思考强度（Thinking Effort）**：`High`
 - **提示词（Prompt）**：
-  > Mock up a clean, modern three-tier SaaS pricing comparison (Starter, Pro, Enterprise) with a monthly/annual billing toggle and an interactive AI compute credit slider that updates total estimated monthly cost live.
+  > 手里拿了三个研发 Offer 很纠结：大厂核心组（38k×16 + 每年 12 万股票，普遍早 10 晚 9 点半，单程通勤 50 分钟）、外企研发中心（34k×14 + 5 万股票，早 9 点半晚 6 点不打卡，每周可居家办公 2 天）、AI 独角兽（42k×15 + 15 万期权，早 10 晚 10）。帮我算下扣除五险一金和个税（算上双边 12% 公积金）后的真实到手收入，以及折算工时和通勤后的「真实时薪」交互对比。
 
 <p align="center">
-  <img src="./assets/showcase/saas-pricing-mockup-light@2x.png" width="728" alt="Interactive Three-Tier SaaS Pricing UI Mockup in Light Mode (@2x)" />
+  <img src="./assets/showcase/cn-dev-offer-hourly-light@2x.png" width="728" alt="互联网研发 Offer 税后实拿与真实时薪交互计算器 (@2x)" />
 </p>
 
 ---
 
-### 3. 日常健康与生物指标：14 天穿戴设备 HRV 恢复与睡眠结构（深色主题 · `@2x`）
+### 3. 节假日调休出行：小长假「请 2 休 9」错峰拼假与高铁 vs 飞机门到门耗时瀑布图（深色主题 · `@2x`）
 
 - **模型（Model）**：`Gemini 4 Carbon`
 - **思考强度（Thinking Effort）**：`High`
 - **提示词（Prompt）**：
-  > Visualize 14 days of wearable recovery data—overnight HRV (ms) against my 62–78ms baseline band, resting heart rate, and sleep stage breakdown (Deep, REM, Core, Awake), highlighting how a red-eye flight on Day 6 and late dinner on Day 11 dipped recovery.
+  > 五一打算从北京去华东玩（约 1000 公里），帮我对比下「不请假直冲」和「节前请 2 天年假拼 9 天长假」的日历与错峰票价差异；另外平时总纠结坐 4 个半小时的高铁还是飞 2 小时的飞机，帮我把去车站/机场、提前值机安检、摆渡车都算上，画个门到门真实总耗时和 12306 同站中转保底方案对比。
 
 <p align="center">
-  <img src="./assets/showcase/wearable-sleep-hrv-dark@2x.png" width="728" alt="14-Day Wearable HRV and Sleep Stage Architecture in Dark Mode (@2x)" />
+  <img src="./assets/showcase/cn-holiday-hsr-flight-dark@2x.png" width="728" alt="小长假请 2 休 9 错峰拼假日历与高铁 vs 飞机门到门耗时瀑布图 (@2x)" />
 </p>
 
 ---
