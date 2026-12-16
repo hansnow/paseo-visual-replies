@@ -89,29 +89,27 @@ flowchart LR
 
 ### Step 1: Ensure Paseo plugins are enabled
 
-If you haven't enabled plugins on your Paseo daemon yet, turn them on once:
+Turn on plugin support in the Paseo app under **Settings → Plugins**, or via the CLI:
 
 ```bash
-paseo config set plugins.enabled true
+paseo daemon config set pluginsEnabled true
 ```
-
-*(You can also enable plugins directly in the Paseo app under **Settings → Plugins**.)*
 
 ### Step 2: Install `paseo-visual-replies`
 
-#### Option A — Install from GitHub (Recommended)
+#### Option A — Install from npm (Recommended)
+
+```bash
+paseo plugin install npm:paseo-visual-replies
+```
+
+#### Option B — Install from GitHub
 
 ```bash
 paseo plugin install git:hansnow/paseo-visual-replies
 ```
 
-Or with a full Git URL:
-
-```bash
-paseo plugin install https://github.com/hansnow/paseo-visual-replies.git
-```
-
-#### Option B — Install from a local clone (for local development)
+#### Option C — Install from a local clone (for local development)
 
 ```bash
 git clone https://github.com/hansnow/paseo-visual-replies.git

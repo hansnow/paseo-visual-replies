@@ -95,6 +95,16 @@ export default function contribute(client: PluginClientContext) {
     }),
   );
 
+  // Backward-compatible renderer for timeline items created before the Visual Replies rename
+  cleanups.push(
+    client.addTimelineRenderer({
+      kind: "inline-html-render",
+      version: 1,
+      schema: htmlTimelineItemDataSchema,
+      Component: HtmlRenderCard,
+    }),
+  );
+
   cleanups.push(
     client.addSettingsScreen({
       id: "preferences",

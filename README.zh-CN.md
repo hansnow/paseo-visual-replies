@@ -89,29 +89,27 @@ flowchart LR
 
 ### 第一步：确保 Paseo 已开启插件功能
 
-如果当前 Paseo 尚未启用插件支持，只需执行一次：
+可在 Paseo 客户端的 **Settings → Plugins** 页面中直接开启，或通过命令行开启：
 
 ```bash
-paseo config set plugins.enabled true
+paseo daemon config set pluginsEnabled true
 ```
-
-*（也可以直接在 Paseo 客户端的 **Settings → Plugins** 页面中开启。）*
 
 ### 第二步：安装 `paseo-visual-replies`
 
-#### 方式 A — 直接从 GitHub 安装（推荐）
+#### 方式 A — 从 npm 安装（推荐）
+
+```bash
+paseo plugin install npm:paseo-visual-replies
+```
+
+#### 方式 B — 从 GitHub 安装
 
 ```bash
 paseo plugin install git:hansnow/paseo-visual-replies
 ```
 
-或使用完整 Git 地址：
-
-```bash
-paseo plugin install https://github.com/hansnow/paseo-visual-replies.git
-```
-
-#### 方式 B — 克隆到本地安装（适合本地开发调试）
+#### 方式 C — 克隆到本地安装（适合本地开发调试）
 
 ```bash
 git clone https://github.com/hansnow/paseo-visual-replies.git
