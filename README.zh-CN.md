@@ -1,6 +1,6 @@
 # Visual Replies for Paseo（可视化回复插件）
 
-[English](./README.md) | **简体中文**
+[English](./README.md) | **简体中文** · [Paseo 官方插件主页](https://paseo.sh/plugins/hansnow/visual-replies)
 
 **平时零打扰，按需惊艳呈现——在 [Paseo](https://paseo.sh) 对话流中直接生成自适应主题的交互式图表、架构图与界面原型。**
 
@@ -95,18 +95,24 @@ flowchart LR
 paseo daemon config set pluginsEnabled true
 ```
 
-### 第二步：安装 `paseo-visual-replies`
+### 第二步：安装 Visual Replies（可视化回复）
 
-#### 方式 A — 从 npm 安装（推荐）
+#### 方式 A — 从 Paseo 官方插件库安装（推荐）
+
+在 Paseo 客户端打开 **Settings → Plugins** 搜索 **Visual Replies**（或 **可视化回复**，官方详情页：[`paseo.sh/plugins/hansnow/visual-replies`](https://paseo.sh/plugins/hansnow/visual-replies)）点击安装，或直接通过命令行一键安装：
 
 ```bash
-paseo plugin install npm:paseo-visual-replies
+paseo plugin add hansnow/visual-replies
 ```
 
-#### 方式 B — 从 GitHub 安装
+#### 方式 B — 直接从 npm 或 GitHub 安装
 
 ```bash
-paseo plugin install git:hansnow/paseo-visual-replies
+# 从 npm 安装
+paseo plugin add npm:paseo-visual-replies
+
+# 从 GitHub 安装
+paseo plugin add git:hansnow/paseo-visual-replies
 ```
 
 #### 方式 C — 克隆到本地安装（适合本地开发调试）
@@ -116,7 +122,7 @@ git clone https://github.com/hansnow/paseo-visual-replies.git
 cd paseo-visual-replies
 npm install
 npm run typecheck
-paseo plugin install .
+paseo plugin add .
 ```
 
 ### 第三步：确认运行状态
@@ -150,7 +156,7 @@ paseo plugin logs visual-replies
 # 本地修改代码后热重载插件
 paseo plugin reload visual-replies
 
-# 更新通过 Git 安装的插件
+# 检查并更新已安装的插件
 paseo plugin update visual-replies
 
 # 临时禁用或卸载插件

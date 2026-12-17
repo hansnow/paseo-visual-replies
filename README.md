@@ -1,6 +1,6 @@
 # Visual Replies for Paseo
 
-**English** | [简体中文](./README.zh-CN.md)
+**English** | [简体中文](./README.zh-CN.md) · [Official Paseo Plugin Listing](https://paseo.sh/plugins/hansnow/visual-replies)
 
 **Invisible until needed. Interactive charts, architecture diagrams, and UI mockups rendered inline inside [Paseo](https://paseo.sh) conversations.**
 
@@ -95,18 +95,24 @@ Turn on plugin support in the Paseo app under **Settings → Plugins**, or via t
 paseo daemon config set pluginsEnabled true
 ```
 
-### Step 2: Install `paseo-visual-replies`
+### Step 2: Install Visual Replies
 
-#### Option A — Install from npm (Recommended)
+#### Option A — Install from the Official Paseo Plugin Registry (Recommended)
+
+Search for **Visual Replies** in **Paseo → Settings → Plugins** ([`paseo.sh/plugins/hansnow/visual-replies`](https://paseo.sh/plugins/hansnow/visual-replies)) and click **Install**, or run:
 
 ```bash
-paseo plugin install npm:paseo-visual-replies
+paseo plugin add hansnow/visual-replies
 ```
 
-#### Option B — Install from GitHub
+#### Option B — Install directly from npm or GitHub
 
 ```bash
-paseo plugin install git:hansnow/paseo-visual-replies
+# From npm
+paseo plugin add npm:paseo-visual-replies
+
+# From GitHub
+paseo plugin add git:hansnow/paseo-visual-replies
 ```
 
 #### Option C — Install from a local clone (for local development)
@@ -116,7 +122,7 @@ git clone https://github.com/hansnow/paseo-visual-replies.git
 cd paseo-visual-replies
 npm install
 npm run typecheck
-paseo plugin install .
+paseo plugin add .
 ```
 
 ### Step 3: Verify status
@@ -150,7 +156,7 @@ paseo plugin logs visual-replies
 # Reload after pulling local edits
 paseo plugin reload visual-replies
 
-# Update an installed Git/registry plugin
+# Check and update the installed plugin
 paseo plugin update visual-replies
 
 # Disable or remove the plugin
